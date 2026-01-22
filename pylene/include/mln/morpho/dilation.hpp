@@ -63,8 +63,8 @@ namespace mln::morpho
     {
       constexpr auto operator()(V a, V b) const { return sup(a, b); }
 
-      template <std::size_t N>
-      constexpr auto operator()(xsimd::batch<V, N> a, xsimd::batch<V, N> b) const
+      template <class A>
+      constexpr auto operator()(xsimd::batch<V, A> a, xsimd::batch<V, A> b) const
       {
         return xsimd::max(a, b);
       }
@@ -75,8 +75,8 @@ namespace mln::morpho
     {
       constexpr auto operator()(bool a, bool b) const { return a || b; }
 
-      template <std::size_t N>
-      constexpr auto operator()(xsimd::batch<uint8_t, N> a, xsimd::batch<uint8_t, N> b) const
+      template <class A>
+      constexpr auto operator()(xsimd::batch<uint8_t, A> a, xsimd::batch<uint8_t, A> b) const
       {
         return xsimd::max(a, b);
       }

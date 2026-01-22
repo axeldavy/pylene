@@ -1,3 +1,4 @@
+#include <cassert>
 #include "bucket.hpp"
 
 namespace scribo::internal

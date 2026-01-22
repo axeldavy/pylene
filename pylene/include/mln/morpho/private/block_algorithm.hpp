@@ -106,8 +106,7 @@ namespace mln::morpho::details
 
         for (int k = 0; k < K; k++)
         {
-          simd_t v;
-          xsimd::load_unaligned(in_lineptr + k * WARP_SIZE, v);
+          simd_t v = xsimd::load_unaligned(in_lineptr + k * WARP_SIZE);
           xsum[k] = sup(xsum[k], v);
           xsimd::store_unaligned(out_lineptr + k * WARP_SIZE, xsum[k]);
         }
@@ -115,12 +114,15 @@ namespace mln::morpho::details
         in_lineptr += K * WARP_SIZE;
         out_lineptr += K * WARP_SIZE;
 
-        // The last columns
+        // The last columns (scalar processing)
+        alignas(alignof(simd_t)) U last_xsum[WARP_SIZE];
+        xsimd::store_aligned(last_xsum, xsum[WARP_PER_LINE - 1]);
         for (int k = 0; k < rem; ++k)
         {
-          xsum[WARP_PER_LINE - 1][k] = sup(in_lineptr[k], xsum[WARP_PER_LINE-1][k]);
-          out_lineptr[k] = xsum[WARP_PER_LINE-1][k];
+          last_xsum[k] = sup(in_lineptr[k], last_xsum[k]);
+          out_lineptr[k] = last_xsum[k];
         }
+        xsum[WARP_PER_LINE - 1] = xsimd::load_aligned(last_xsum);
       }
       delete [] (xsum);
     }

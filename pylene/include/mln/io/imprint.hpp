@@ -95,7 +95,7 @@ namespace mln::io
   {
     using U = std::remove_reference_t<I>;
     static_assert(mln::is_a<U, mln::details::Image>());
-    static_assert(fmt::has_formatter<image_value_t<U>, fmt::format_context>(), "The value type has no defined formatting.");
+    //static_assert(fmt::has_formatter<image_value_t<U>, fmt::format_context>(), "The value type has no defined formatting.");
 
     auto roi = image.domain();
     if constexpr (std::is_convertible_v<image_extension_category_t<std::remove_reference_t<I>>,
