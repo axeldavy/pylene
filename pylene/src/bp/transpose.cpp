@@ -17,7 +17,7 @@ namespace
   struct Transposer2x2;
 
 
-#if XSIMD_X86_INSTR_SET >= XSIMD_X86_AVX_VERSION
+#if XSIMD_WITH_AVX2
 
   template <int nbytes>
   struct avx_traits;
@@ -111,7 +111,7 @@ namespace
   };
 
 
-#if XSIMD_X86_INSTR_SET >= XSIMD_X86_AVX2_VERSION
+#if XSIMD_WITH_AVX2
   template <>
   struct best_simd_vector<32>
   {
